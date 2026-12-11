@@ -19,13 +19,13 @@ jobs:
       - name: Download project
         uses: actions/checkout@v4
 
-      - name: Install Java 17
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Configure Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
@@ -33,7 +33,7 @@ jobs:
       - name: Extract Android project
         run: |
           mkdir -p source
-          unzip -o NEXORA_ONE_1.0.0_GITHUB_BUILD.zip -d source
+          unzip -o NEXORA_ONE_1.0.1_GITHUB_BUILD_CORREGIDO.zip -d source
           echo "Contenido del proyecto:"
           find source -maxdepth 3 -type f | head -80
 
